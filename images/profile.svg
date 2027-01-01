@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Illustrated avatar with the initials A P">
+  <rect width="320" height="320" rx="48" fill="#1e293b"/>
+  <circle cx="160" cy="128" r="58" fill="#7dd3fc"/>
+  <path d="M64 272c14-52 52-78 96-78s82 26 96 78" fill="#7dd3fc"/>
+  <text x="160" y="150" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#0f172a" text-anchor="middle">AP</text>
+</svg>

@@ -1,28 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abhinav Patil's personal portfolio — projects, skills and education, built with HTML, CSS and JavaScript (ES6 modules) and deployed on GitHub Pages." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="Abhinav Patil | Portfolio" />
+  <meta property="og:description" content="Projects, skills and education of student developer Abhinav Patil." />
+  <meta property="og:type" content="website" />
   <title>Abhinav Patil | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <!-- Apply the saved theme before first paint so there is no theme flash (CLS). -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* storage unavailable: module will resolve a theme later */ }
+  </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <header>
-    <nav>
+    <nav aria-label="Primary">
       <span class="logo">Abhinav Patil</span>
-      <ul>
+      <button id="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
+      <ul id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button id="theme-toggle" type="button" aria-pressed="false">Switch to light theme</button>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section id="home" class="hero">
+      <img class="avatar" src="images/profile.svg" alt="Illustrated avatar with the initials A P" width="160" height="160" />
       <h1>Hi, I'm Abhinav Patil</h1>
-      <p>Student developer learning to build for the web with HTML, CSS and JavaScript.</p>
+      <p>Student developer learning to build clean, responsive and accessible websites with HTML, CSS and JavaScript.</p>
     </section>
 
     <section id="about">
@@ -35,21 +57,48 @@
       </p>
     </section>
 
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul id="skill-list" class="chip-list"></ul>
+    </section>
+
     <section id="projects">
       <h2>Projects</h2>
-      <div class="card">
-        <h3>Smart Student Planner</h3>
-        <p>A Flask web app that helps students plan study sessions and track tasks.</p>
-      </div>
-      <div class="card">
-        <h3>Automatic Timetable Generator</h3>
-        <p>A tool that generates class timetables from course and room constraints.</p>
-      </div>
+      <div id="project-list" class="project-grid"></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div id="education-list"></div>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>Find me on GitHub at <a href="https://github.com/AbhinavPatil-08">@AbhinavPatil-08</a>.</p>
+      <p>
+        Find me on GitHub at
+        <a href="https://github.com/AbhinavPatil-08">@AbhinavPatil-08</a>, or
+        send a message with the form below (demo form — validation runs in
+        your browser, there is no backend).
+      </p>
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error" />
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" />
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required aria-required="true" aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+        <button type="submit" class="primary">Send message</button>
+        <p id="form-status" class="success-text" role="status"></p>
+      </form>
     </section>
   </main>
 
@@ -57,6 +106,12 @@
     <p>&copy; <span id="year"></span> Abhinav Patil</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <dialog id="form-success" aria-labelledby="success-title">
+    <h2 id="success-title">Message ready!</h2>
+    <p>Thank you — your message passed validation. This is a demo form with no backend, so nothing was actually sent.</p>
+    <button id="success-close" type="button" class="primary">Close</button>
+  </dialog>
+
+  <script type="module" src="js/script.js"></script>
 </body>
 </html>
